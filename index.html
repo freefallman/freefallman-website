@@ -1,4 +1,4 @@
-l<!DOCTYPE HTML>
+<!DOCTYPE HTML>
 <!--
 	Spectral by HTML5 UP
 	html5up.net | @ajlkn
@@ -19,11 +19,15 @@ l<!DOCTYPE HTML>
 		<title>Freefall Adventures</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+       <!-- Preload Desktop Sky -->
+<link rel="preload" as="image" href="images/Updated_banner_2027.jpg" media="(min-width: 737px)" fetchpriority="high" />
+<!-- Preload Mobile Sky -->
+<link rel="preload" as="image" href="images/Updated_banner_2027-mobile.jpg" media="(max-width: 736px)" fetchpriority="high" />
+
+        <link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 		
-</style>
 <style>
 /* ============================================= */
 /* FREEFALL ADVENTURES - FINAL COLOR FIXES       */
@@ -110,7 +114,7 @@ body.landing #page-wrapper {
 
 /* Banner */
 #banner {
-    background-image: url('images/banner.jpg') !important;
+    background-image: url('images/Updated_banner_2027.jpg') !important;
     background-position: center center !important;
     background-size: cover !important;
     background-attachment: scroll !important;
@@ -128,6 +132,13 @@ body.landing #page-wrapper {
 #banner .inner {
     position: relative;
     z-index: 2;
+    /* Force banner to show immediately without waiting for window.load */
+body.is-preload #banner,
+body.is-preload #banner .inner,
+body.is-preload #banner::before {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
 }
 
 /* ============================================= */
@@ -227,6 +238,11 @@ a img:hover {
 /* ============================================= */
 
 @media (max-width: 736px) {
+   @media (max-width: 736px) {
+    #banner {
+        background-image: url('images/Updated_banner_2027-mobile.jpg') !important;
+    }
+
     html, body, #page-wrapper, #banner, #banner .inner {
         overflow-x: hidden !important;
         max-width: 100% !important;
@@ -271,8 +287,7 @@ a img:hover {
 </header>
 <!-- Banner -->
 <section id="banner" style="
-    background-image: url('images/banner.jpg');
-    background-position: center center;
+        background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: scroll;
